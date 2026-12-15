@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply antialiased text-gray-900 bg-white font-primary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-secondary hover:bg-brand-accent text-white px-6 py-3 rounded-sm font-semibold transition-all duration-300 transform hover:-translate-y-1;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-brand-secondary text-brand-secondary hover:bg-brand-secondary hover:text-white px-6 py-3 rounded-sm font-semibold transition-all duration-300;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-serif font-bold text-brand-dark mb-4 relative inline-block;
+  }
+  
+  .section-subtitle {
+    @apply text-sm uppercase tracking-wider text-brand-secondary font-semibold mb-2;
+  }
+}
+
+/* Custom scrollbar for webkit */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0f2d4a;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1e3a6e;
+}
+
+/* Gold accent borders */
+.gold-border {
+  border: 2px solid transparent;
+  background-image: linear-gradient(45deg, #0f2d4a 25%, transparent 25%, transparent 75%, #0f2d4a 75%, #0f2d4a), 
+                  linear-gradient(45deg, #0f2d4a 25%, transparent 25%, transparent 75%, #0f2d4a 75%, #0f2d4a);
+  background-position: 0 0, 10px 10px;
+  background-size: 20px 20px;
+  mask-image: linear-gradient(45deg, transparent, black, transparent);
+  -webkit-mask-image: linear-gradient(45deg, transparent, black, transparent);
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Smooth card hover effect */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  @apply shadow-2xl transform -translate-y-2;
+}
