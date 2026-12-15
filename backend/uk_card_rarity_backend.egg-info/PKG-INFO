@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: uk-card-rarity-backend
+Version: 1.0.0
+Requires-Dist: opencv-python-headless
+Requires-Dist: pytesseract
+Requires-Dist: easyocr
+Requires-Dist: google-cloud-vision
+Dynamic: requires-dist

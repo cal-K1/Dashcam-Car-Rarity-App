@@ -1,0 +1,4 @@
+easyocr
+google-cloud-vision
+opencv-python-headless
+pytesseract
