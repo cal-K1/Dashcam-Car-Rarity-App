@@ -8,4 +8,4 @@ uk_card_rarity_backend.egg-info/PKG-INFO
 uk_card_rarity_backend.egg-info/SOURCES.txt
 uk_card_rarity_backend.egg-info/dependency_links.txt
 uk_card_rarity_backend.egg-info/requires.txt
-uk_card_rarity_backend.egg-info/top_level.txt
+uk_card_rarity_backend.egg-info/top_level.txt 
