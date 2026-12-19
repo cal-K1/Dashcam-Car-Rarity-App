@@ -192,7 +192,7 @@ async def analyze_and_collect(
                     rarity_result
                 )
                 collected_card = add_result.get("card_data")
-                message = f"{add_result.get('message', ')}")
+                message = f"{add_result.get('message', '')}"
                 
                 if add_result.get("success"):
                     return {
