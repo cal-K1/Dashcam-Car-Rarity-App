@@ -1,0 +1,21 @@
+# Legacy component files (to be removed)
+src/components/ExternalDoors.jsx
+src/components/InternalDoors.jsx
+src/components/Navbar.jsx
+src/components/Hero.jsx
+src/components/ProductGallery.jsx
+
+# Other common ignores
+node_modules/
+dist/
+.env
+.env.local
+.env.production
+.DS_Store
+*.log
+coverage/
+.vscode/
+.idea/
+
+# Supabase
+.env.local
