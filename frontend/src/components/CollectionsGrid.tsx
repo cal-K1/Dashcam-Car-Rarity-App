@@ -65,4 +65,3 @@ export function CollectionsGrid({ cards, rarityConfig }: CollectionsGridProps) {
   )
 }
 
-export default CollectionsGrid

@@ -1,7 +1,5 @@
 import { motion } from 'framer-motion'
 
-interface HeroProps {}
-
 export function Hero() {
   return (
     <section className="relative bg-gradient-to-b from-blue-50 to-white overflow-hidden py-16 sm:py-24">
@@ -68,4 +66,3 @@ export function Hero() {
   )
 }
 
-export default Hero

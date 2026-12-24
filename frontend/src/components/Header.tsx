@@ -1,7 +1,5 @@
 import { motion } from 'framer-motion'
 
-interface HeaderProps {}
-
 export function Header() {
   return (
     <motion.header 
@@ -31,4 +29,3 @@ export function Header() {
   )
 }
 
-export default Header
