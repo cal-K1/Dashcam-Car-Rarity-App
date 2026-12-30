@@ -7,47 +7,45 @@ on:
     branches: [ "main", "master", "develop" ]
 
 env:
-  NODE_VERSION: '20'
+  NODE_VERSION: 20
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ env.NODE_VERSION }}
-        cache: 'npm'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
-    - name: Install dependencies
-      run: npm ci || npm install
+      - name: Cache node_modules
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules
+            key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+            restore-keys: |
+              ${{ runner.os }}-node-
 
-    - name: Run linting
-      run: npm run lint --if-defined CITATION_STYLE 2>/dev/null || echo "Linting skipped"
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Type check
-      run: npm run type-check --if-defined 2>/dev/null || echo "Type checking skipped"
+      - name: Run tests
+        run: npm test
 
-    - name: Build
-      run: npm run build
+      - name: Build
+        run: npm run build
 
-  test:
+  notify:
     runs-on: ubuntu-latest
-    
+    if: always()
     steps:
-    - uses: actions/checkout@v4
+      - name: On failure
+        run: echo "On failure"
+      - name: On success
+        run: echo "On success"
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ env.NODE_VERSION }}
-        cache: 'npm'
-
-    - name: Install dependencies
-      run: npm ci || npm install
-
-    - name: Run tests
-      run: npm test -- --run || echo "Tests completed"
